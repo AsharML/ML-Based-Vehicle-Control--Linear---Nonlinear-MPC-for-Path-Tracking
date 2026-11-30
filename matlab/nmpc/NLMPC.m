@@ -69,13 +69,11 @@ nlobj.MV(3).Min = -2500;
 nlobj.MV(3).Max = 5000;
 
 %% Constrain outputs
-% Note: Preserved as submitted (`mpcobj` here is an unreferenced variable, so
-% output constraints are not active on `nlobj` unless changed to `nlobj.OV`).
-mpcobj.OV(2).Min = -10;
-mpcobj.OV(2).Max = 50;
+nlobj.OV(1).Min = -10;
+nlobj.OV(1).Max = 50;
 
-mpcobj.OV(2).Min = -1;
-mpcobj.OV(2).Max = 1;
+nlobj.OV(2).Min = -1;
+nlobj.OV(2).Max = 1;
 
 %% contraint softenning
 
@@ -103,7 +101,7 @@ open('Load_NLMPC_ANN.slx')
 
 tic
 sim('Load_NLMPC_ANN.slx')
-Runtime(3) = toc;
+Runtime_ANN = toc;
 
 %% 
 
