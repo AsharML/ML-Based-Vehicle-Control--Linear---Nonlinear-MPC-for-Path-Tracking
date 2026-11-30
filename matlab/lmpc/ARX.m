@@ -95,7 +95,7 @@ sys = arx(Z,[na nb nk]);
 % B = [sys.B{1, 1} sys.B{1, 2} sys.B{1, 3}];
 
 A1 = cell2mat(sys.A);
-A = [A1(:,2) A1(:, 4) A1(:, 6)];
+A = -[A1(:,2) A1(:, 4) A1(:, 6)];  % ARX form y + a*y(-1) = b*u  =>  y = -a*y(-1) + b*u
 B = cell2mat(sys.B);
 
   %%
@@ -114,9 +114,9 @@ B = cell2mat(sys.B);
       % psi_hat(i) = ones(1,3)*xk1 + ones(1,3)*uk;
 
       % 
-      Xdot_hat(i) = ones(1,3)*xk1;
-      Ydot_hat(i) = ones(1,3)*xk1;
-      psi_hat(i) = ones(1,3)*xk1;
+      Xdot_hat(i) = xk1(1);
+      Ydot_hat(i) = xk1(2);
+      psi_hat(i) = xk1(3);
 
       xk = xk1;
       k = k+1;
