@@ -1,0 +1,28 @@
+# Simulink / MATLAB build caches and temporary files
+slprj/
+*.slxc
+*.asv
+*.autosave
+
+# Large raw datasets and external workspace dumps (see data/README.md)
+data/*.csv
+data/*.xlsx
+data/*.mat
+!data/README.md
+
+# Python / packaging / pytest
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Archives & OS artifacts
+*.rar
+*.zip
+.DS_Store
+Thumbs.db
