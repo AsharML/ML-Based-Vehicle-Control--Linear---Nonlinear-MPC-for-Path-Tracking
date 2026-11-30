@@ -26,15 +26,13 @@ end
 
 % 2. Cost function history
 cost_data = [];
-if ismember('cost', fields)
-    cost_data = out.cost;
-    if isprop(cost_data, 'Data') || isfield(cost_data, 'Data')
-        cost_data = cost_data.Data;
-    end
-elseif ismember('mpcout_cost', fields)
-    cost_data = out.mpcout_cost;
-    if isprop(cost_data, 'Data') || isfield(cost_data, 'Data')
-        cost_data = cost_data.Data;
+for key = {'cost', 'mpcout_cost'}
+    if ismember(key{1}, fields)
+        cost_data = out.(key{1});
+        if isa(cost_data, 'timeseries') || (isstruct(cost_data) && isfield(cost_data, 'Data'))
+            cost_data = cost_data.Data;
+        end
+        break;
     end
 end
 
@@ -51,6 +49,9 @@ end
 % 3. Output tracking
 if ismember('sysout', fields)
     sys = out.sysout;
+    if isa(sys, 'timeseries') || (isstruct(sys) && isfield(sys, 'Data'))
+        sys = sys.Data;
+    end
     t_sys = linspace(0, 20, size(sys, 1));
     figure(3);
     labels = {'Xdot (m/s)', 'Ydot (m/s)', 'Psi (rad)'};
@@ -65,13 +66,20 @@ if ismember('sysout', fields)
     end
     xlabel('Time (s)', 'FontSize', 12);
 elseif ismember('Xdot', fields)
-    xdot = out.Xdot.Data;
+    xdot = out.Xdot;
+    if isa(xdot, 'timeseries') || (isstruct(xdot) && isfield(xdot, 'Data'))
+        xdot = xdot.Data;
+    end
     t_x = linspace(0, 20, numel(xdot));
     figure(3);
     plot(t_x, xdot, '-b', 'LineWidth', 1.5);
     if ismember('Xdot2', fields)
+        xdot2 = out.Xdot2;
+        if isa(xdot2, 'timeseries') || (isstruct(xdot2) && isfield(xdot2, 'Data'))
+            xdot2 = xdot2.Data;
+        end
         hold on;
-        plot(t_x, out.Xdot2.Data, '--k', 'LineWidth', 1.2);
+        plot(t_x, xdot2, '--k', 'LineWidth', 1.2);
         legend('Xdot', 'Xdot2');
         hold off;
     end

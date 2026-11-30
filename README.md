@@ -89,7 +89,7 @@ ML-Based-Vehicle-Control--Linear---Nonlinear-MPC-for-Path-Tracking/
 ## How to Run
 
 ### 1. Closed-Loop MPC Simulations (MATLAB / Simulink R2023b)
-Requires **Simulink**, **Control System Toolbox**, **Model Predictive Control Toolbox**, and **Vehicle Dynamics Blockset** (plus **System Identification Toolbox** if re-running `ARX.m`).
+Requires **Simulink**, **Control System Toolbox**, **Model Predictive Control Toolbox**, and **Vehicle Dynamics Blockset** (plus **Aerospace Blockset** for `NLMPC_WIND` and **System Identification Toolbox** if re-running `ARX.m`).
 
 All closed-loop simulations run **without external datasets**:
 ```matlab
