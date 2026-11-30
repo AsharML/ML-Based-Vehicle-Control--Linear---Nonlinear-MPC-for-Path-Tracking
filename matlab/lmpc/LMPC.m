@@ -35,7 +35,7 @@ nu = 3;
 
 mpcobj = mpc(sys,Ts,p,m);
 
-x0 = zeros(size(sys.B));
+x0 = zeros(nx,1);
 
 % SolverOptions.Algorithm = 'sqp'
 
@@ -81,4 +81,4 @@ open('MPC.slx')
 
 tic
 sim('MPC.slx')
-Runtime(1) = toc;
+Runtime_LMPC = toc;
