@@ -54,11 +54,11 @@ nlobj.ControlHorizon = m;
 nlobj.MV(1).Min = -0.4;
 nlobj.MV(1).Max = 0.4;
 
-nlobj.MV(2).Min = -250;
-nlobj.MV(2).Max = 500;
+nlobj.MV(2).Min = -2500;
+nlobj.MV(2).Max = 5000;
 
-nlobj.MV(3).Min = -250;
-nlobj.MV(3).Max = 500;
+nlobj.MV(3).Min = -2500;
+nlobj.MV(3).Max = 5000;
 
 %% contraint softenning
 
