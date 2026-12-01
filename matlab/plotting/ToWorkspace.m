@@ -6,6 +6,10 @@ if ~exist('out', 'var')
 end
 
 fields = out.who;
+t_end = 20;
+if ismember('tout', fields) && ~isempty(out.tout)
+    t_end = double(out.tout(end));
+end
 
 % 1. Reference trajectory
 if ismember('Xref', fields) && ismember('Yref', fields)
@@ -38,7 +42,7 @@ end
 
 if ~isempty(cost_data)
     figure(2);
-    t_cost = linspace(0, 20, numel(cost_data));
+    t_cost = linspace(0, t_end, numel(cost_data));
     plot(t_cost, squeeze(cost_data), '-b', 'LineWidth', 1.5);
     title('MPC Cost Function Value', 'FontSize', 14);
     xlabel('Time (s)', 'FontSize', 14);
@@ -52,7 +56,7 @@ if ismember('sysout', fields)
     if isa(sys, 'timeseries') || (isstruct(sys) && isfield(sys, 'Data'))
         sys = sys.Data;
     end
-    t_sys = linspace(0, 20, size(sys, 1));
+    t_sys = linspace(0, t_end, size(sys, 1));
     figure(3);
     labels = {'Xdot (m/s)', 'Ydot (m/s)', 'Psi (rad)'};
     for k = 1:min(3, size(sys, 2))
@@ -70,7 +74,7 @@ elseif ismember('Xdot', fields)
     if isa(xdot, 'timeseries') || (isstruct(xdot) && isfield(xdot, 'Data'))
         xdot = xdot.Data;
     end
-    t_x = linspace(0, 20, numel(xdot));
+    t_x = linspace(0, t_end, numel(xdot));
     figure(3);
     plot(t_x, xdot, '-b', 'LineWidth', 1.5);
     if ismember('Xdot2', fields)
