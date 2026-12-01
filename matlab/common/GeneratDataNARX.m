@@ -11,7 +11,7 @@ function [unfolded_featuresY, unfolded_featuresX, unfolded_targets] = GeneratDat
     
     for i = lookback_x + 1 : size(data_x, 1)
         past_x_data = data_x(i - lookback_x + 1 : i, :);
-        unfolded_featuresX = cat(3,past_x_data', unfolded_featuresX);
+        unfolded_featuresX = cat(3, unfolded_featuresX, past_x_data');
     end
     %unfolded_featuresY = permute(unfolded_featuresY,[3, 2, 1]);
     %unfolded_featuresX =permute(unfolded_featuresX,[3, 2, 1]);
